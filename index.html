@@ -1,0 +1,79 @@
+<style>
+    .sistema-container { font-family: 'Segoe UI', sans-serif; background: #fff; padding: 20px; border: 1px solid #ddd; border-radius: 10px; }
+    .header-sistemas { background: #065f46; color: white; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+    
+    /* Layout: Diagrama a la izquierda, Tabla a la derecha */
+    .layout-sistemas { display: flex; flex-wrap: wrap; gap: 20px; }
+    .flujo-interactivo { flex: 1 1 60%; background: #f8fafc; padding: 20px; border-radius: 8px; text-align: center; }
+    .panel-diferencia { flex: 1 1 30%; background: #fff; border: 1px solid #065f46; padding: 15px; border-radius: 8px; font-size: 0.85em; }
+
+    /* Estilo del Flujo */
+    .flujo-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 20px; }
+    .fase-btn { 
+        padding: 15px; background: #065f46; color: white; border: none; 
+        border-radius: 5px; cursor: pointer; width: 120px; font-weight: bold; font-size: 0.8em;
+    }
+    .fase-btn:hover { background: #059669; transform: scale(1.05); }
+    .flecha { font-size: 1.5em; color: #065f46; }
+
+    /* Detalle Dinámico */
+    #detalle-sistema { background: white; border: 1px solid #86efac; padding: 15px; border-radius: 5px; min-height: 80px; text-align: left; }
+
+    /* Tarjetas Inferiores */
+    .grid-retro { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+    .card-retro { padding: 15px; border-radius: 8px; color: white; }
+    .positiva { background: #166534; }
+    .negativa { background: #991b1b; }
+</style>
+
+<div class="sistema-container">
+    <div class="header-sistemas">
+        <h2 style="margin:0;">La Organización como Sistema Abierto</h2>
+    </div>
+
+    <div class="layout-sistemas">
+        <div class="flujo-interactivo">
+            <p><strong>Haz clic en cada fase para ver el detalle:</strong></p>
+            <div class="flujo-box">
+                <button class="fase-btn" onclick="verInfo('E')">ENTRADAS</button>
+                <span class="flecha">→</span>
+                <button class="fase-btn" onclick="verInfo('P')">PROCESO</button>
+                <span class="flecha">→</span>
+                <button class="fase-btn" onclick="verInfo('S')">SALIDAS</button>
+            </div>
+            <div style="margin-top:-15px; margin-bottom:15px; color:#065f46;">
+                <span style="font-size:1.2em;">⟲</span> <strong>RETROALIMENTACIÓN</strong> (Feedback)
+            </div>
+            <div id="detalle-sistema">
+                Selecciona una fase para conocer su función en el sistema organizacional.
+            </div>
+        </div>
+
+        <div class="panel-diferencia">
+            <h4 style="color:#065f46; margin-top:0;">Abierto vs. Cerrado</h4>
+            <p><strong>Sistema Abierto:</strong> Interactúa con el ambiente. Es adaptable y evita la entropía (desgaste) mediante el intercambio de energía.</p>
+            <hr>
+            <p><strong>Sistema Cerrado:</strong> No recibe influencias externas. Tiende al agotamiento y al desorden porque no se renueva.</p>
+        </div>
+    </div>
+
+    <div class="grid-retro">
+        <div class="card-retro positiva">
+            <strong>✅ Retroalimentación Positiva:</strong>
+            <p style="font-size:0.85em;">Refuerza la dirección actual. Si un programa de salud pública tiene éxito, los datos positivos impulsan a la organización a ampliar su alcance.</p>
+        </div>
+        <div class="card-retro negativa">
+            <strong>⚠️ Retroalimentación Negativa:</strong>
+            <p style="font-size:0.85em;">Acción correctiva. Si la ciudadanía se queja por demoras en trámites, el sistema detecta la falla y ajusta el proceso para volver al equilibrio.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function verInfo(fase) {
+        const d = document.getElementById('detalle-sistema');
+        if(fase === 'E') d.innerHTML = "<strong>Entradas (Inputs):</strong> Recursos que la organización toma del entorno: talento humano, presupuesto público, leyes, tecnología y demandas del ciudadano.";
+        if(fase === 'P') d.innerHTML = "<strong>Procesamiento (Throughput):</strong> Es la 'caja negra' donde se transforman los insumos. Incluye la gestión administrativa, el trabajo de los funcionarios y la operación técnica.";
+        if(fase === 'S') d.innerHTML = "<strong>Salidas (Outputs):</strong> Los resultados finales: servicios públicos prestados, decretos emitidos, ciudadanos atendidos o problemas sociales resueltos.";
+    }
+</script>
